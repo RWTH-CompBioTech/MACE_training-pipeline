@@ -1,0 +1,61 @@
+# Master Configuration File for MACE Training Pipeline
+# This file contains all configuration parameters needed to train a MACE model
+# The read_master_write_config.py script will parse this and generate individual config files for different parts of the pipeline in accordance
+
+# SLURM cluster configuration
+slurm:
+  account: "rwth1692"                     # Your SLURM account
+  partition: "c23g"                       # Partition to use
+  job_name: "mace_train"                  # Job name that appears in queue
+  time: "10:00:00"                        # Maximum runtime (HH:MM:SS)
+  nodes: 1                                # Number of nodes
+  ntasks_per_node: 1                      # Tasks per node
+  cpus_per_task: 24                       # CPUs per task
+  gres: "gpu:4"                           # GPU resources (e.g., "gpu:4" or "gpu:hopper:4")
+  mem: "200G"                             # Memory allocation
+  python_module: "Python"                 # Python module to load
+  venv_path: "$HOME/mace-venv/bin/activate"  # Path to Python virtual environment
+
+# MACE model configuration
+model:
+  # Core MACE architecture parameters
+  model: "MACE"                           # Model type (always MACE)
+  max_L: 1                                # Symmetry order of passed messages
+  num_channels: 64                        # Number of channels in hidden layers
+  num_interactions: 2                     # Number of message passing iterations/layers
+  r_max: 5.0                              # Edge construction cutoff in Angstrom
+  
+  # Training parameters
+  batch_size: 4                           # Batch size for training
+  max_num_epochs: 200                     # Maximum number of epochs
+  patience: 15                            # Early stopping patience
+  seed: 123                               # Random seed for reproducibility
+  
+  # Learning rate and scheduler
+  lr: 0.01                                # Initial learning rate
+  scheduler: "ReduceLROnPlateau"          # Learning rate scheduler
+  scheduler_patience: 4                   # Scheduler patience
+  lr_factor: 0.8                          # Factor to reduce LR by
+  
+  # Loss function weights
+  energy_weight: 1.0                      # Weight for energy loss
+  forces_weight: 500.0                    # Weight for forces loss (typically much higher)
+  
+  # Dataset configuration
+  train_file: "DATASETS/train_ds.xyz"    # Path to training dataset (.xyz format)
+  valid_file: "DATASETS/validation_ds.xyz"  # Path to validation dataset (.xyz format)
+  valid_fraction: 0.1                     # Fraction for validation (if not using separate valid_file)
+  energy_key: "REF_energy"                # Key for energy in .xyz file
+  forces_key: "REF_forces"                # Key for forces in .xyz file
+  E0s: "isolated"                         # Isolated atom energies method ("isolated" or "average")
+  
+  # Output configuration
+  name: "model_name"                      # Model name (will be part of saved files)
+  model_dir: "model_dir"                  # Directory to save trained models
+  log_dir: "log_dir"                      # Directory for training logs
+  checkpoints_dir: "ckpt_dir"             # Directory for checkpoints
+  results_dir: "results_dir"              # Directory for results/plots
+  
+  # Hardware and advanced settings
+  device: "cuda"                          # Device to use ("cuda" for GPU, "cpu" for CPU)
+  swa: false                              # Stochastic Weight Averaging (optional stage-two training)

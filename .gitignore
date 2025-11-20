@@ -1,0 +1,41 @@
+# Training artifacts
+ckpt_dir/
+log_dir/
+model_dir/
+results_dir/
+
+# Generated config files
+CONFIGS/
+
+# SLURM output files
+output_*.txt
+slurm-*.out
+slurm_job_*.sh
+temp_gpu_config_*.yaml
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Venvs
+venv/
+env/
+ENV/
+
+# IDE/Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Keep DATASETS/ dir but not data
+DATASETS/*.xyz
+DATASETS/*.extxyz
+!DATASETS/
+!DATASETS/.gitkeep
+!DATASETS_README.txt
